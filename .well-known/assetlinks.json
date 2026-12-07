@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.chorus.android",
+      "sha256_cert_fingerprints": [
+        "19:4C:38:85:00:A3:E0:49:90:CF:49:7B:7C:16:85:04:22:62:AB:24:F6:9E:28:AE:20:CC:1F:5B:D5:E9:05:C7"
+      ]
+    }
+  }
+]

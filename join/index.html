@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'sha256-/Qg52i2ThRkD2PkXpf1BZLADjab0vSdbX0S9POW3vL0='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+  <title>Join a Chorus Group</title>
+  <meta name="description" content="Open this private group invite in Chorus to share and stream lossless music peer-to-peer with zero servers.">
+  <link rel="canonical" href="https://chorus-music.github.io/join">
+  <link rel="icon" type="image/png" href="/assets/chorus-icon.png">
+  <link rel="apple-touch-icon" href="/assets/chorus-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chorus">
+  <meta property="og:title" content="You’re invited to a Chorus group">
+  <meta property="og:description" content="Open this private invite in Chorus to share and stream lossless music peer-to-peer — no servers or accounts required.">
+  <meta property="og:url" content="https://chorus-music.github.io/join">
+  <meta property="og:image" content="https://chorus-music.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chorus group invite preview card">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="You’re invited to a Chorus group">
+  <meta name="twitter:description" content="Open this private invite in Chorus to share and stream lossless music peer-to-peer — no servers or accounts required.">
+  <meta name="twitter:image" content="https://chorus-music.github.io/assets/og-card.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand-link" href="/">
+      <img class="brand-mark" src="/assets/chorus-icon.png" alt="" width="32" height="32">
+      <span>Chorus</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Overview</a>
+      <a href="/get">Download</a>
+    </nav>
+  </header>
+
+  <main class="page-main page-main--narrow">
+    <section class="card hero" aria-labelledby="join-heading">
+      <div class="hero-icon-wrap">
+        <img class="hero-icon hero-icon--compact" src="/assets/chorus-icon.png" alt="Chorus app icon" width="72" height="72">
+      </div>
+
+      <div id="invite-badge" class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>Private Group Invite</span>
+      </div>
+
+      <h1 id="join-heading" class="hero-title">Join a Chorus group</h1>
+
+      <div id="invite-valid" class="invite-valid-wrap" hidden>
+        <p class="hero-lead">
+          Open this invite in Chorus to join the group and stream lossless music directly with members.
+        </p>
+        <div class="invite-buttons">
+          <a id="open-in-chorus" class="btn btn-brand btn-full" href="#">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M15 3h6v6"></path>
+              <path d="M10 14 21 3"></path>
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            </svg>
+            <span>Open in Chorus</span>
+          </a>
+          <div class="copy-group">
+            <button id="copy-invite" type="button" class="btn btn-secondary btn-full">
+              <svg class="btn-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <svg class="btn-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+              <span id="copy-label">Copy Invite Link</span>
+            </button>
+            <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <p class="privacy-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+          <span>Invite stays in your browser — never sent to any server.</span>
+        </p>
+      </div>
+
+      <div id="invite-empty" class="notice-box" hidden>
+        <p>
+          This page opens private Chorus group invites. Ask a friend to send you their full invite link (including the private <code>#</code> invite code at the end), then tap it to join.
+        </p>
+      </div>
+
+      <div id="invite-invalid" class="notice-box" hidden>
+        <p>
+          This invite link appears incomplete or invalid. Ask your friend to share a fresh invite link and make sure the entire URL is copied.
+        </p>
+      </div>
+
+      <noscript>
+        <div class="notice-box">
+          <p>
+            JavaScript is disabled in this browser. Copy this page’s full link from your address bar and paste it in Chorus under <strong>Groups → Join Group</strong>.
+          </p>
+        </div>
+      </noscript>
+
+      <hr class="divider">
+
+      <section class="install-section" aria-labelledby="install-heading">
+        <h2 id="install-heading">Don’t have Chorus yet?</h2>
+        <div class="install-actions">
+          <a class="btn btn-secondary" href="https://github.com/Space-Cadet0/Chorus/releases/latest">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+              <path d="M2 20h20"></path>
+            </svg>
+            <span>Download for macOS</span>
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/Space-Cadet0/Chorus/releases/latest">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect>
+              <path d="M11 18h2"></path>
+            </svg>
+            <span>Download for Android</span>
+          </a>
+        </div>
+        <p class="install-note">
+          After installing Chorus, tap the invite link again or paste it in Groups → Join Group.
+        </p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Chorus · Zero trackers, zero cookies, 100% static.</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/">Overview</a>
+      <a href="/get">Get Chorus</a>
+      <a href="https://github.com/Space-Cadet0/Chorus/releases/latest">GitHub Releases</a>
+    </nav>
+  </footer>
+
+  <script>
+    (function () {
+      var TOKEN_RE = /^[A-Za-z0-9_-]{16,4096}$/;
+      var heading = document.getElementById("join-heading");
+      var validBox = document.getElementById("invite-valid");
+      var emptyBox = document.getElementById("invite-empty");
+      var invalidBox = document.getElementById("invite-invalid");
+      var openLink = document.getElementById("open-in-chorus");
+      var copyBtn = document.getElementById("copy-invite");
+      var copyLabel = document.getElementById("copy-label");
+      var copyStatus = document.getElementById("copy-status");
+      var resetTimer = null;
+      var lastAnnouncement = "";
+
+      function readToken() {
+        var h = window.location.hash || "";
+        return h.charAt(0) === "#" ? h.slice(1) : h;
+      }
+
+      function syncInviteState() {
+        var token = readToken();
+        if (TOKEN_RE.test(token)) {
+          if (heading) heading.textContent = "Join a Chorus group";
+          if (openLink) openLink.setAttribute("href", "chorus://join#" + token);
+          if (validBox) validBox.hidden = false;
+          if (emptyBox) emptyBox.hidden = true;
+          if (invalidBox) invalidBox.hidden = true;
+        } else if (token.length === 0) {
+          if (heading) heading.textContent = "Chorus group invite";
+          if (openLink) openLink.removeAttribute("href");
+          if (validBox) validBox.hidden = true;
+          if (emptyBox) emptyBox.hidden = false;
+          if (invalidBox) invalidBox.hidden = true;
+        } else {
+          if (heading) heading.textContent = "Invite link looks incomplete";
+          if (openLink) openLink.removeAttribute("href");
+          if (validBox) validBox.hidden = true;
+          if (emptyBox) emptyBox.hidden = true;
+          if (invalidBox) invalidBox.hidden = false;
+        }
+      }
+
+      function legacyCopy(text) {
+        var previousFocus = document.activeElement;
+        var field = document.createElement("textarea");
+        field.value = text;
+        field.setAttribute("readonly", "");
+        field.className = "visually-hidden";
+        document.body.appendChild(field);
+        field.select();
+        field.setSelectionRange(0, text.length);
+        try {
+          return document.execCommand("copy");
+        } catch (_err) {
+          return false;
+        } finally {
+          field.remove();
+          if (previousFocus && typeof previousFocus.focus === "function") {
+            previousFocus.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      function showCopyFeedback(ok) {
+        if (!copyBtn || !copyLabel || !copyStatus) return;
+        clearTimeout(resetTimer);
+        copyBtn.removeAttribute("data-copied");
+        copyBtn.removeAttribute("data-failed");
+        copyStatus.textContent = "";
+
+        var message = ok
+          ? "Invite link copied to clipboard"
+          : "Could not copy — copy the URL from your address bar";
+        if (message === lastAnnouncement) {
+          message += "\u00A0";
+        }
+        lastAnnouncement = message;
+
+        copyBtn.setAttribute(ok ? "data-copied" : "data-failed", "");
+        copyLabel.textContent = ok ? "Copied Invite Link" : "Copy Invite Link";
+        copyStatus.setAttribute("data-state", ok ? "ok" : "error");
+        copyStatus.setAttribute("data-visible", "true");
+
+        requestAnimationFrame(function () {
+          copyStatus.textContent = message;
+        });
+
+        resetTimer = setTimeout(function () {
+          copyBtn.removeAttribute("data-copied");
+          copyBtn.removeAttribute("data-failed");
+          copyLabel.textContent = "Copy Invite Link";
+          copyStatus.removeAttribute("data-visible");
+          copyStatus.removeAttribute("data-state");
+          copyStatus.textContent = "";
+        }, 2500);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var token = readToken();
+          if (!TOKEN_RE.test(token)) return;
+          var href = window.location.href;
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(href).then(
+              function () { showCopyFeedback(true); },
+              function () { showCopyFeedback(legacyCopy(href)); }
+            );
+          } else {
+            showCopyFeedback(legacyCopy(href));
+          }
+        });
+      }
+
+      window.addEventListener("hashchange", syncInviteState);
+      syncInviteState();
+    })();
+  </script>
+</body>
+</html>
