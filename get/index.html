@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <a class="brand-link" href="/">
       <img class="brand-mark" src="/assets/chorus-icon.png" alt="" width="32" height="32">
@@ -38,10 +39,10 @@
     </nav>
   </header>
 
-  <main class="page-main">
-    <section class="card hero" aria-labelledby="get-heading">
+  <main id="main-content" class="page-main">
+    <section class="card hero">
       <div class="hero-icon-wrap">
-        <img class="hero-icon hero-icon--compact" src="/assets/chorus-icon.png" alt="Chorus app icon" width="72" height="72">
+        <img class="hero-icon hero-icon--compact" src="/assets/chorus-icon.png" alt="Chorus app icon" width="72" height="72" fetchpriority="high" decoding="async">
       </div>
       <h1 id="get-heading" class="hero-title">Get Chorus</h1>
       <p class="hero-lead">
@@ -50,10 +51,6 @@
 
       <div id="platform-grid" class="platform-grid">
         <article id="card-macos" class="platform-card" data-platform="macos">
-          <div id="badge-macos" class="recommended-badge" hidden>
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>Recommended for this device</span>
-          </div>
           <div class="platform-head">
             <div class="platform-title-wrap">
               <span class="platform-glyph" aria-hidden="true">
@@ -62,9 +59,15 @@
                   <path d="M2 20h20"></path>
                 </svg>
               </span>
-              <div>
-                <h2>macOS</h2>
-                <p class="platform-req">macOS 15.0 Sequoia or later · .dmg</p>
+              <div class="platform-copy">
+                <div class="platform-title-row">
+                  <h2>macOS</h2>
+                  <span id="badge-macos" class="recommended-badge" hidden>
+                    <span class="eyebrow-dot" aria-hidden="true"></span>
+                    <span>This device</span>
+                  </span>
+                </div>
+                <p class="platform-req">macOS 15.0 Sequoia or later</p>
               </div>
             </div>
           </div>
@@ -75,10 +78,6 @@
         </article>
 
         <article id="card-android" class="platform-card" data-platform="android">
-          <div id="badge-android" class="recommended-badge" hidden>
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>Recommended for this device</span>
-          </div>
           <div class="platform-head">
             <div class="platform-title-wrap">
               <span class="platform-glyph" aria-hidden="true">
@@ -87,9 +86,15 @@
                   <path d="M11 18h2"></path>
                 </svg>
               </span>
-              <div>
-                <h2>Android</h2>
-                <p class="platform-req">Android 10 or later · .apk</p>
+              <div class="platform-copy">
+                <div class="platform-title-row">
+                  <h2>Android</h2>
+                  <span id="badge-android" class="recommended-badge" hidden>
+                    <span class="eyebrow-dot" aria-hidden="true"></span>
+                    <span>This device</span>
+                  </span>
+                </div>
+                <p class="platform-req">Android 10 or later</p>
               </div>
             </div>
           </div>
@@ -101,7 +106,7 @@
       </div>
     </section>
 
-    <section class="card" aria-labelledby="setup-heading">
+    <section class="card">
       <h2 id="setup-heading" class="section-heading">Up and listening in 3 steps</h2>
       <ol class="steps" role="list">
         <li>

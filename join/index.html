@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'sha256-S+RfC7b0EucKKLxYrMMbRB6+umzgkBcg7xO5ZUGj1TA='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'sha256-ZTa3zehYo8sWhu8iMFHFgl8YpTbZhKpcZwb7UBMNjfk='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
   <title>Join a Chorus Group</title>
   <meta name="description" content="Open this private group invite in Chorus to share and stream lossless music peer-to-peer with zero servers.">
   <link rel="canonical" href="https://chorus-music.github.io/join">
@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <a class="brand-link" href="/">
       <img class="brand-mark" src="/assets/chorus-icon.png" alt="" width="32" height="32">
@@ -38,10 +39,10 @@
     </nav>
   </header>
 
-  <main class="page-main page-main--narrow">
-    <section class="card hero" aria-labelledby="join-heading">
+  <main id="main-content" class="page-main page-main--narrow">
+    <section class="card hero">
       <div class="hero-icon-wrap">
-        <img class="hero-icon hero-icon--compact" src="/assets/chorus-icon.png" alt="Chorus app icon" width="72" height="72">
+        <img class="hero-icon hero-icon--compact" src="/assets/chorus-icon.png" alt="Chorus app icon" width="72" height="72" fetchpriority="high" decoding="async">
       </div>
 
       <div id="invite-badge" class="eyebrow">
@@ -56,7 +57,7 @@
           Open this invite in Chorus to join the group and stream lossless music directly with members.
         </p>
         <div class="invite-buttons">
-          <a id="open-in-chorus" class="btn btn-brand btn-full" href="#">
+          <a id="open-in-chorus" class="btn btn-brand btn-full">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M15 3h6v6"></path>
               <path d="M10 14 21 3"></path>
@@ -109,7 +110,7 @@
 
       <hr class="divider">
 
-      <section class="install-section" aria-labelledby="install-heading">
+      <section class="install-section">
         <h2 id="install-heading">Don’t have Chorus yet?</h2>
         <div class="install-actions">
           <a class="btn btn-secondary" href="https://github.com/Space-Cadet0/Chorus/releases/latest">
@@ -138,7 +139,7 @@
     <span>Chorus · Zero trackers, zero cookies, 100% static.</span>
     <nav class="footer-links" aria-label="Footer">
       <a href="/">Overview</a>
-      <a href="/get">Get Chorus</a>
+      <a href="/get">Download</a>
       <a href="https://github.com/Space-Cadet0/Chorus/releases/latest">GitHub Releases</a>
     </nav>
   </footer>
@@ -155,42 +156,71 @@
       var copyLabel = document.getElementById("copy-label");
       var copyStatus = document.getElementById("copy-status");
       var resetTimer = null;
+      var feedbackFrame = null;
       var lastAnnouncement = "";
+      var lastToken = null;
 
       function readToken() {
         var h = window.location.hash || "";
         return h.charAt(0) === "#" ? h.slice(1) : h;
       }
 
+      function normalizeJoinUrl(suffix) {
+        if (
+          (window.location.pathname === "/join/" || window.location.search) &&
+          window.history &&
+          typeof window.history.replaceState === "function"
+        ) {
+          try {
+            window.history.replaceState(null, "", "/join" + suffix);
+          } catch (_err) {
+            /* ignore restricted history contexts */
+          }
+        }
+      }
+
+      function clearCopyFeedback() {
+        clearTimeout(resetTimer);
+        resetTimer = null;
+        if (feedbackFrame !== null && typeof cancelAnimationFrame === "function") {
+          cancelAnimationFrame(feedbackFrame);
+          feedbackFrame = null;
+        }
+        if (copyBtn) {
+          copyBtn.removeAttribute("data-copied");
+          copyBtn.removeAttribute("data-failed");
+        }
+        if (copyLabel) copyLabel.textContent = "Copy Invite Link";
+        if (copyStatus) {
+          copyStatus.removeAttribute("data-visible");
+          copyStatus.removeAttribute("data-state");
+          copyStatus.textContent = "";
+        }
+      }
+
       function syncInviteState() {
         var token = readToken();
+        if (lastToken !== null && token !== lastToken) {
+          clearCopyFeedback();
+        }
+        lastToken = token;
+
         if (TOKEN_RE.test(token)) {
-          if (window.location.pathname === "/join/" && window.history && typeof window.history.replaceState === "function") {
-            try {
-              window.history.replaceState(null, "", "/join#" + token);
-            } catch (_err) {
-              /* ignore restricted history contexts */
-            }
-          }
+          normalizeJoinUrl("#" + token);
           if (heading) heading.textContent = "Join a Chorus group";
           if (openLink) openLink.setAttribute("href", "chorus://join#" + token);
           if (validBox) validBox.hidden = false;
           if (emptyBox) emptyBox.hidden = true;
           if (invalidBox) invalidBox.hidden = true;
         } else if (token.length === 0) {
-          if (window.location.pathname === "/join/" && window.history && typeof window.history.replaceState === "function") {
-            try {
-              window.history.replaceState(null, "", "/join");
-            } catch (_err) {
-              /* ignore restricted history contexts */
-            }
-          }
+          normalizeJoinUrl("");
           if (heading) heading.textContent = "Chorus group invite";
           if (openLink) openLink.removeAttribute("href");
           if (validBox) validBox.hidden = true;
           if (emptyBox) emptyBox.hidden = false;
           if (invalidBox) invalidBox.hidden = true;
         } else {
+          normalizeJoinUrl(window.location.hash || "");
           if (heading) heading.textContent = "Invite link looks incomplete";
           if (openLink) openLink.removeAttribute("href");
           if (validBox) validBox.hidden = true;
@@ -204,7 +234,9 @@
         var field = document.createElement("textarea");
         field.value = text;
         field.setAttribute("readonly", "");
-        field.className = "visually-hidden";
+        field.setAttribute("aria-hidden", "true");
+        field.tabIndex = -1;
+        field.className = "copy-buffer";
         document.body.appendChild(field);
         field.select();
         field.setSelectionRange(0, text.length);
@@ -222,10 +254,7 @@
 
       function showCopyFeedback(ok) {
         if (!copyBtn || !copyLabel || !copyStatus) return;
-        clearTimeout(resetTimer);
-        copyBtn.removeAttribute("data-copied");
-        copyBtn.removeAttribute("data-failed");
-        copyStatus.textContent = "";
+        clearCopyFeedback();
 
         var message = ok
           ? "Invite link copied to clipboard"
@@ -240,29 +269,28 @@
         copyStatus.setAttribute("data-state", ok ? "ok" : "error");
         copyStatus.setAttribute("data-visible", "true");
 
-        requestAnimationFrame(function () {
+        feedbackFrame = requestAnimationFrame(function () {
+          feedbackFrame = null;
           copyStatus.textContent = message;
         });
 
-        resetTimer = setTimeout(function () {
-          copyBtn.removeAttribute("data-copied");
-          copyBtn.removeAttribute("data-failed");
-          copyLabel.textContent = "Copy Invite Link";
-          copyStatus.removeAttribute("data-visible");
-          copyStatus.removeAttribute("data-state");
-          copyStatus.textContent = "";
-        }, 2500);
+        resetTimer = setTimeout(clearCopyFeedback, 2500);
       }
 
       if (copyBtn) {
         copyBtn.addEventListener("click", function () {
           var token = readToken();
           if (!TOKEN_RE.test(token)) return;
-          var href = window.location.origin + "/join#" + token;
+          var hasOrigin = window.location.origin && window.location.origin !== "null";
+          var href = hasOrigin ? window.location.origin + "/join#" + token : window.location.href;
           if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
             navigator.clipboard.writeText(href).then(
-              function () { showCopyFeedback(true); },
-              function () { showCopyFeedback(legacyCopy(href)); }
+              function () {
+                if (readToken() === token) showCopyFeedback(true);
+              },
+              function () {
+                if (readToken() === token) showCopyFeedback(legacyCopy(href));
+              }
             );
           } else {
             showCopyFeedback(legacyCopy(href));
