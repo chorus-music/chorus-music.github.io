@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'sha256-/Qg52i2ThRkD2PkXpf1BZLADjab0vSdbX0S9POW3vL0='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'sha256-S+RfC7b0EucKKLxYrMMbRB6+umzgkBcg7xO5ZUGj1TA='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
   <title>Join a Chorus Group</title>
   <meta name="description" content="Open this private group invite in Chorus to share and stream lossless music peer-to-peer with zero servers.">
   <link rel="canonical" href="https://chorus-music.github.io/join">
@@ -165,12 +165,26 @@
       function syncInviteState() {
         var token = readToken();
         if (TOKEN_RE.test(token)) {
+          if (window.location.pathname === "/join/" && window.history && typeof window.history.replaceState === "function") {
+            try {
+              window.history.replaceState(null, "", "/join#" + token);
+            } catch (_err) {
+              /* ignore restricted history contexts */
+            }
+          }
           if (heading) heading.textContent = "Join a Chorus group";
           if (openLink) openLink.setAttribute("href", "chorus://join#" + token);
           if (validBox) validBox.hidden = false;
           if (emptyBox) emptyBox.hidden = true;
           if (invalidBox) invalidBox.hidden = true;
         } else if (token.length === 0) {
+          if (window.location.pathname === "/join/" && window.history && typeof window.history.replaceState === "function") {
+            try {
+              window.history.replaceState(null, "", "/join");
+            } catch (_err) {
+              /* ignore restricted history contexts */
+            }
+          }
           if (heading) heading.textContent = "Chorus group invite";
           if (openLink) openLink.removeAttribute("href");
           if (validBox) validBox.hidden = true;
@@ -244,7 +258,7 @@
         copyBtn.addEventListener("click", function () {
           var token = readToken();
           if (!TOKEN_RE.test(token)) return;
-          var href = window.location.href;
+          var href = window.location.origin + "/join#" + token;
           if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
             navigator.clipboard.writeText(href).then(
               function () { showCopyFeedback(true); },
