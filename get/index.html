@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'sha256-aw5XLVO3oXZ703XWCv4nMehMggXt2a92dyuFidhsaZo='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'sha256-GIV0pl03TPL8S4YWXTPVhXWKvX7jdOB6MBmXwX4EgTY='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
   <title>Get Chorus — Download for macOS &amp; Android</title>
   <meta name="description" content="Download Chorus for macOS (.dmg) or Android (.apk) and connect your personal lossless music library in three steps.">
   <link rel="canonical" href="https://chorus-music.github.io/get">
@@ -142,18 +142,20 @@
   <script>
     (function () {
       var uaDataPlatform = (navigator.userAgentData && typeof navigator.userAgentData.platform === "string")
-        ? navigator.userAgentData.platform
+        ? navigator.userAgentData.platform.trim()
         : "";
       var ua = navigator.userAgent || "";
       var legacyPlatform = navigator.platform || "";
 
       var isAndroid = /android/i.test(uaDataPlatform) || /android/i.test(ua);
-      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (legacyPlatform === "MacIntel" && navigator.maxTouchPoints > 1);
-      var isNonMacDesktop = /Windows|Linux|CrOS/i.test(ua) && !isAndroid;
+      var isIOS = /iOS/i.test(uaDataPlatform) || /iPhone|iPad|iPod/i.test(ua) || (legacyPlatform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isNonMacDesktop = !isAndroid && (
+        /Windows|Linux|Chrome\s*OS|CrOS/i.test(uaDataPlatform) ||
+        /Windows|Linux|CrOS/i.test(ua)
+      );
       var isMac = !isAndroid && !isIOS && !isNonMacDesktop && (
-        /Macintosh|Mac OS X/i.test(ua) ||
         /mac/i.test(uaDataPlatform) ||
-        /Mac/i.test(legacyPlatform)
+        (!uaDataPlatform && (/Macintosh|Mac OS X/i.test(ua) || /Mac/i.test(legacyPlatform)))
       );
 
       var detected = isAndroid ? "android" : (isMac ? "macos" : null);

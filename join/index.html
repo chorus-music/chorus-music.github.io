@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'sha256-ZTa3zehYo8sWhu8iMFHFgl8YpTbZhKpcZwb7UBMNjfk='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'sha256-hjvEBvIVhUfwz5QuaS9Bg8jXZ5+wZCtv8KUzNird0AQ='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
   <title>Join a Chorus Group</title>
   <meta name="description" content="Open this private group invite in Chorus to share and stream lossless music peer-to-peer with zero servers.">
   <link rel="canonical" href="https://chorus-music.github.io/join">
@@ -166,8 +166,9 @@
       }
 
       function normalizeJoinUrl(suffix) {
+        var path = window.location.pathname;
         if (
-          (window.location.pathname === "/join/" || window.location.search) &&
+          (path === "/join/" || path === "/join/index.html" || window.location.search) &&
           window.history &&
           typeof window.history.replaceState === "function"
         ) {
@@ -284,14 +285,18 @@
           var hasOrigin = window.location.origin && window.location.origin !== "null";
           var href = hasOrigin ? window.location.origin + "/join#" + token : window.location.href;
           if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-            navigator.clipboard.writeText(href).then(
-              function () {
-                if (readToken() === token) showCopyFeedback(true);
-              },
-              function () {
-                if (readToken() === token) showCopyFeedback(legacyCopy(href));
-              }
-            );
+            try {
+              navigator.clipboard.writeText(href).then(
+                function () {
+                  if (readToken() === token) showCopyFeedback(true);
+                },
+                function () {
+                  if (readToken() === token) showCopyFeedback(legacyCopy(href));
+                }
+              );
+            } catch (_err) {
+              showCopyFeedback(legacyCopy(href));
+            }
           } else {
             showCopyFeedback(legacyCopy(href));
           }

@@ -470,6 +470,7 @@ button {
   font-weight: 600;
   letter-spacing: -0.012em;
   line-height: 1.25;
+  text-align: center;
   text-decoration: none;
   transition: transform 140ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
 }
@@ -957,6 +958,34 @@ button {
   }
 }
 
+@media (max-width: 24rem) {
+  .page-main {
+    padding-inline: 0.875rem;
+  }
+
+  .card {
+    padding: 1.25rem 1rem;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.625rem;
+  }
+
+  .btn {
+    padding-inline: 1rem;
+  }
+
+  .platform-card {
+    padding: 1rem;
+  }
+
+  .platform-card .btn {
+    padding-inline: 0.75rem;
+    font-size: 0.90625rem;
+  }
+}
+
 @media (pointer: coarse) {
   .btn,
   .site-nav a,
@@ -995,27 +1024,32 @@ button {
   .eyebrow,
   .recommended-badge {
     background: Canvas;
+    color: CanvasText;
     border: 1px solid CanvasText;
     box-shadow: none;
   }
 
   .platform-card[data-recommended="true"] {
     background: Canvas;
+    color: CanvasText;
     border: 2px solid Highlight;
     box-shadow: none;
   }
 
-  .btn {
+  .btn,
+  .btn:hover {
     background: ButtonFace;
     color: ButtonText;
     border: 1px solid ButtonText;
     box-shadow: none;
   }
 
-  .btn-brand {
-    background: Highlight;
-    color: HighlightText;
-    border-color: Highlight;
+  .btn-brand,
+  .btn-brand:hover {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 2px solid Highlight;
+    box-shadow: none;
   }
 
   .btn[data-copied],
@@ -1026,5 +1060,9 @@ button {
 
   .site-nav a[aria-current="page"] {
     border: 1px solid Highlight;
+  }
+
+  :where(a:any-link, button):focus-visible {
+    outline-color: Highlight;
   }
 }
